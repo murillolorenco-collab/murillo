@@ -1,0 +1,160 @@
+/* ==========================================================================
+   1. ESTILOS GERAIS E PALETA DE CORES (VERDE E AZUL)
+   ========================================================================== */
+:root {
+    --primary-blue: #0077b6;      /* Azul principal */
+    --secondary-blue: #4ea8de;    /* Azul claro */
+    --dark-blue: #1d3557;         /* Azul escuro */
+    --primary-green: #2a9d8f;     /* Verde principal */
+    --light-green: #eef5f6;       /* Fundo suave verde/azul */
+    --bg-body: #f4f9f4;           /* Fundo da página */
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth; /* Faz a rolagem vertical ser suave */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--dark-blue);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* ==========================================================================
+   2. SEÇÕES/TELAS (UMA EMBAIXO DA OUTRA)
+   ========================================================================== */
+.survey-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 100vh; /* Espaço para focar em uma tela por vez */
+    box-sizing: border-box;
+}
+
+.survey-card:last-child {
+    margin-bottom: 40px; /* Última tela não precisa de espaço embaixo */
+}
+
+/* Destaque da tela inicial */
+#step-welcome {
+    text-align: center;
+    border-top: 6px solid var(--primary-green);
+}
+
+#step-welcome h2 {
+    color: var(--primary-blue);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.welcome-facts {
+    background-color: var(--light-green);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+    font-weight: 500;
+    text-align: left;
+}
+
+/* Cabeçalho do progresso (ex: 1 / 6) */
+.step-header {
+    font-size: 0.9rem;
+    color: var(--secondary-blue);
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    color: var(--dark-blue);
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 20px 0;
+    accent-color: var(--primary-blue);
+}
+
+/* Estilização da tela de resultados */
+.result-box {
+    background-color: var(--light-green);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin: 15px 0;
+}
+
+/* Lista de dicas */
+.tips-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.tips-list li {
+    background-color: var(--light-green);
+    margin: 10px 0;
+    padding: 12px 15px;
+    border-left: 5px solid var(--primary-green);
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   3. BOTÕES
+   ========================================================================== */
+.btn-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    gap: 10px;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-next {
+    background-color: var(--primary-green);
+    color: var(--white);
+}
+
+.btn-next:hover {
+    background-color: #218377;
+}
+
+.btn-back {
+    background-color: var(--secondary-blue);
+    color: var(--white);
+}
+
+.btn-back:hover {
+    background-color: #3a92c9;
+}
+
+#btn-start, .btn-full {
+    width: 100%;
+}
