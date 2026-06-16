@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pegada Hídrica - Agrinho 2026</title>
+    
+    <style>
+        /* ==========================================================================
+           1. ESTILOS GERAIS E PALETA DE CORES (VERDE E AZUL)
+           ========================================================================== */
+        :root {
+            --primary-blue: #0077b6;      /* Azul principal */
+            --secondary-blue: #4ea8de;    /* Azul claro */
+            --dark-blue: #1d3557;         /* Azul escuro */
+            --primary-green: #2a9d8f;     /* Verde principal */
+            --light-green: #eef5f6;       /* Fundo suave verde/azul */
+            --bg-body: #f4f9f4;           /* Fundo da página */
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Faz a rolagem vertical ser suave */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--dark-blue);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ==========================================================================
+           2. SEÇÕES/TELAS (UMA EMBAIXO DA OUTRA)
+           ========================================================================== */
+        .survey-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 100vh; /* Espaço para focar em uma tela por vez */
+            box-sizing: border-box;
+        }
+
+        .survey-card:last-child {
+            margin-bottom: 40px; /* Última tela não precisa de espaço embaixo */
+        }
+
+        /* Destaque da tela inicial */
+        #step-welcome {
+            text-align: center;
+            border-top: 6px solid var(--primary-green);
+        }
+
+        #step-welcome h2 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .welcome-facts {
+            background-color: var(--light-green);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        /* Cabeçalho do progresso (ex: 1 / 6) */
+        .step-header {
+            font-size: 0.9rem;
+            color: var(--secondary-blue);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+            color: var(--dark-blue);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin: 20px 0;
+            accent-color: var(--primary-blue);
+        }
+
+        /* Estilização da tela de resultados */
+        .result-box {
+            background-color: var(--light-green);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin: 15px 0;
+        }
+
+        /* Lista de dicas */
+        .tips-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            background-color: var(--light-green);
+            margin: 10px 0;
+            padding: 12px 15px;
+            border-left: 5px solid var(--primary-green);
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           3. BOTÕES
+           ========================================================================== */
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-next {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .btn-next:hover {
+            background-color: #218377;
+        }
+
+        .btn-back {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+        }
+
+        .btn-back:hover {
+            background-color: #3a92c9;
+        }
+
+        #btn-start, .btn-full {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="step-welcome" class="survey-card">
+            <h2>Bem-vindo à Calculadora de Pegada Hídrica! 💧</h2>
+            <p>Você sabe quanto de água realmente consome no seu dia a dia? Além da água que usamos no banho, existe a <strong>água virtual</strong> — gasta na produção de tudo que consumimos.</p>
+            
+            <div class="welcome-facts">
+                <p>🍔 1 hambúrguer = 1.600 litros de água</p>
+                <p>☕ 1 xícara de café = 140 litros de água</p>
+                <p>🍗 100g de frango = 430 litros de água</p>
+            </div>
+            
+            <p>Responda às próximas perguntas e descubra o seu impacto!</p>
+            <button type="button" id="btn-start" class="btn-next">Começar Questionário 🚀</button>
+        </div>
+
+        <div id="step-1" class="survey-card">
+            <div class="step-header">1 / 6</div>
+            <h2>Uso Direto - Diário</h2>
+            <p>Quanto tempo, em média, você passa no banho por dia?</p>
+            <input type="range" min="0" max="30" value="10">
+            <div class="btn-container">
+                <button type="button" class="btn-back" onclick="rolarPara('step-welcome')">Voltar</button>
+                <button type="button" class="btn-next" onclick="rolarPara('step-2')">Próximo</button>
+            </div>
+        </div>
+
+        <div id="step-2" class="survey-card">
+            <div class="step-header">2 / 6</div>
+            <h2>Uso Direto - Semanal</h2>
+            <p>Atividades que você faz durante a semana (como lavar roupas ou o carro):</p>
+            <input type="range" min="0" max="10" value="3">
+            <div class="btn-container">
+                <button type="button" class="btn-back" onclick="rolarPara('step-1')">Voltar</button>
+                <button type="button" class="btn-next" onclick="rolarPara('step-3')">Próximo</button>
+            </div>
+        </div>
+
+        <div id="step-3" class="survey-card">
+            <div class="step-header">3 / 6</div>
+            <h2>Alimentos - Diário</h2>
+            <p>O que você consome todos os dias? (Carne bovina, arroz, feijão...)</p>
+            <input type="range" min="0" max="5" value="2">
+            <div class="btn-container">
+                <button type="button" class="btn-back" onclick="rolarPara('step-2')">Voltar</button>
+                <button type="button" class="btn-next" onclick="rolarPara('step-4')">Próximo</button>
+            </div>
+        </div>
+
+        <div id="step-4" class="survey-card">
+            <div class="step-header">4 / 6</div>
+            <h2>Bebidas e Produtos</h2>
+            <p>Bebidas que você consome frequentemente (Café, sucos, refrigerantes):</p>
+            <input type="range" min="0" max="10" value="4">
+            <div class="btn-container">
+                <button type="button" class="btn-back" onclick="rolarPara('step-3')">Voltar</button>
+                <button type="button" class="btn-next" onclick="rolarPara('step-5')">Próximo</button>
+            </div>
+        </div>
+
+        <div id="step-5" class="survey-card">
+            <div class="step-header">5 / 6</div>
+            <h2>Hábitos de Consumo</h2>
+            <p>Com que frequência você compra roupas ou eletrônicos novos?</p>
+            <input type="range" min="0" max="5" value="1">
+            <div class="btn-container">
+                <button type="button" class="btn-back" onclick="rolarPara('step-4')">Voltar</button>
+                <button type="button" class="btn-next" onclick="rolarPara('step-6')">Ver Resultados</button>
+            </div>
+        </div>
+
+        <div id="step-6" class="survey-card">
+            <div class="step-header">6 / 6</div>
+            <h2>Seus Resultados</h2>
+            <p>Descubra o seu consumo estimado de água:</p>
+            
+            <div class="result-box">
+                <span>1.850 Litros / Dia</span>
+            </div>
+
+            <h3>Impacto do seu consumo:</h3>
+            <ul>
+                <li>Uso Direto: 150 L</li>
+                <li>Água Virtual: 1.700 L</li>
+            </ul>
+
+            <div class="btn-container">
+                <button type="button" class="btn-back" onclick="rolarPara('step-5')">Voltar</button>
+                <button type="button" class="btn-next" onclick="rolarPara('step-tips')">O que eu faço agora? 🤔</button>
+            </div>
+        </div>
+
+        <div id="step-tips" class="survey-card">
+            <h2>Como reduzir o desperdício de água? 🍃</h2>
+            <p>Pequenas mudanças nas nossas escolhas diárias e no consumo consciente ajudam a poupar milhares de litros. Veja algumas dicas essenciais:</p>
+            
+            <ul class="tips-list">
+                <li>⏱️ **Reduza o banho em 5 minutos:** Você economiza até 90 litros de água de forma direta.</li>
+                <li>🥦 **Evite o desperdício de alimentos:** Jogar comida fora significa jogar fora toda a água virtual usada para produzi-la.</li>
+                <li>🥩 **Segunda Sem Carne:** Reduzir o consumo de carne bovina apenas um dia na semana poupa muita água virtual.</li>
+                <li>🪣 **Aproveite a água da máquina:** Use a água do enxágue da máquina de lavar para limpar o quintal ou calçadas.</li>
+                <li>🚰 **Feche a torneira:** Ao escovar os dentes ou ensaboar a louça, mantenha a torneira fechada.</li>
+            </ul>
+
+            <div class="btn-container">
+                <button type="button" class="btn-back" onclick="rolarPara('step-6')">Voltar para Resultados</button>
+                <button type="button" class="btn-next" onclick="rolarPara('step-welcome')">Recomeçar Teste 🔄</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Evento inicial do botão começar
+        document.getElementById('btn-start').addEventListener('click', () => {
+            rolarPara('step-1');
+        });
+
+        // Função universal que recebe o ID de qualquer tela e rola até ela
+        function rolarPara(idDoElemento) {
+            const alvo = document.getElementById(idDoElemento);
+            if (alvo) {
+                alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    </script>
+
+</body>
+</html>
